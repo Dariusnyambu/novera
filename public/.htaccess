@@ -1,0 +1,13 @@
+# Apache SPA fallback — makes direct loads/refreshes of client-side
+# routes (e.g. /admin, /product/some-item) serve index.html instead of
+# a 404. Needed on cPanel/shared hosting; not needed on Vercel or
+# Netlify (see vercel.json / netlify.toml instead).
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+  RewriteRule ^index\.html$ - [L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule . /index.html [L]
+</IfModule>
